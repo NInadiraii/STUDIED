@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fb7185" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Studied</title>
+
+  <style>
+    :root{
+      --bg1:#fff7ed;      /* ครีมอ่อน */
+      --bg2:#fdf2f8;      /* ชมพูอ่อน */
+      --bg3:#eff6ff;      /* ฟ้าอ่อน */
+      --panel: rgba(255,255,255,.92);
+      --text:#1f2933;
+      --muted:#6b7280;
+      --accent:#fb7185;   /* ชมพูสด */
+      --accent2:#60a5fa;  /* ฟ้า */
+      --danger:#ef4444;
+      --ok:#22c55e;
+      --border: rgba(0,0,0,.08);
+      --shadow: 0 14px 36px rgba(17,24,39,.10);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial;
+      background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 120%);
+      color:var(--text);
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:16px}
+
+    header{
+      padding:16px 16px 0;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:28px;
+      color:var(--accent);
+      letter-spacing:.2px;
+    }
+    .brand .sub{
+      margin-top:4px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.35;
+    }
+
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+    .tab{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.85);
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:800;
+      color:#334155;
+    }
+    .tab.active{
+      background:linear-gradient(90deg, rgba(251,113,133,.18), rgba(96,165,250,.18));
+      border-color:rgba(251,113,133,.35);
+      color:#111827;
+    }
+
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:12px;
+      margin:12px 0;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .grow{flex:1}
+
+    input, select, button{
+      font-size:16px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      outline:none;
+    }
+    input::placeholder{color:var(--muted)}
+    button{
+      border:none;
+      background:var(--accent);
+      color:white;
+      font-weight:900;
+    }
+    button.secondary{
+      background:#ffffff;
+      border:1px solid var(--border);
+      color:#334155;
+      font-weight:900;
+    }
+    button.danger{
+      background:var(--danger);
+      color:white;
+      font-weight:900;
+    }
+
+    .tiny{font-size:12px;color:var(--muted)}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.85);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:#334155;
+      font-weight:800;
+      white-space:nowrap;
+    }
+    .hint{
+      border-left:4px solid rgba(251,113,133,.55);
+      padding:8px 10px;
+      border-radius:12px;
+      background:rgba(251,113,133,.08);
+      line-height:1.4;
+    }
+
+    ul{list-style:none;margin:0;padding:0}
+    li{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:16px;
+      padding:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      margin:10px 0;
+    }
+    .left{display:flex; gap:10px; align-items:flex-start; flex:1}
+    .check{
+      width:22px;height:22px;border-radius:8px;
+      border:1px solid var(--border);
+      display:flex;align-items:center;justify-content:center;
+      background:#fff;
+      flex:0 0 auto;
+      margin-top:2px;
+      font-weight:900;
+      color:var(--ok);
+    }
+    .title{font-weight:900}
+    .meta{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.35}
+    .badge{
+      border:1px solid var(--border);
+      padding:6px 10px;border-radius:999px;
+      font-size:12px;font-weight:900;
+      color:#334155;
+      background:rgba(96,165,250,.12);
+      white-space:nowrap;
+    }
+    .right{display:flex;flex-direction:column;gap:8px;align-items:flex-end;flex:0 0 auto}
+    .done .title{opacity:.65;text-decoration:line-through}
+    .done .check{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.10)}
+    .done .badge{background:rgba(34,197,94,.14); color:#166534; border-color:rgba(34,197,94,.25)}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width: 640px){ .grid2{grid-template-columns:1fr} }
+
+    .footer{
+      text-align:center;
+      padding:10px 0 22px;
+      color:var(--muted);
+      font-size:12px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap">
+    <div class="brand">
+      <h1>Studied ✨</h1>
+      <div class="sub">
+        แพลนอ่านหนังสือแบบง่าย ๆ — เอาไว้กันลืม<br>
+        (เปิดใน Safari แล้วกด Share → Add to Home Screen จะได้เหมือนแอปเลย)
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabAll">📌 ทั้งหมด</button>
+      <button class="tab" id="tabWeek">📅 สัปดาห์นี้</button>
+      <button class="tab" id="tabStats">📊 สรุป</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <!-- เพิ่มแผน -->
+    <div class="card">
+      <div class="row">
+        <input id="inTitle" class="grow" placeholder="จะอ่านอะไรดี? เช่น คณิต - แบบฝึกหัด" />
+        <input id="inDate" type="date" />
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <input id="inTime" type="time" />
+        <input id="inMin" type="number" min="1" value="30" style="width:120px" />
+        <input id="inNote" class="grow" placeholder="ใส่โน้ตสั้น ๆ (ไม่ใส่ก็ได้)" />
+      </div>
+
+      <div class="row" style="margin-top:10px; justify-content:flex-end">
+        <button id="btnAdd">เพิ่มลงลิสต์</button>
+        <button class="secondary" id="btnClearDone">ล้างอันที่ทำเสร็จแล้ว</button>
+      </div>
+
+      <div class="tiny hint" style="margin-top:10px">
+        👆 แตะรายการเพื่อ “ติ๊กเสร็จ/ยกเลิก” <br>
+        🗑️ ลบ = กดปุ่มลบด้านขวา <br>
+        🔒 ข้อมูลอยู่ในเครื่องเธอเอง (ไม่ส่งไปไหน)
+      </div>
+    </div>
+
+    <!-- เครื่องมือ + หน้าแสดงผล -->
+    <div class="card">
+      <div class="row">
+        <input id="inSearch" class="grow" placeholder="ลองค้นหาดู… เช่น คณิต / อังกฤษ / บทที่ 3" />
+        <select id="inFilter" style="width:200px">
+          <option value="all">ดูทั้งหมด</option>
+          <option value="todo">เฉพาะที่ยังไม่เสร็จ</option>
+          <option value="done">เฉพาะที่เสร็จแล้ว</option>
+        </select>
+        <button class="secondary" id="btnSort">จัดเรียงให้หน่อย</button>
+      </div>
+
+      <!-- หน้า: ทั้งหมด -->
+      <div id="viewAll" style="margin-top:10px">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <div class="pill" id="countPill">0 รายการ</div>
+          <div class="tiny" id="hintEmpty"></div>
+        </div>
+        <ul id="list"></ul>
+      </div>
+
+      <!-- หน้า: สัปดาห์นี้ -->
+      <div id="viewWeek" style="display:none;margin-top:10px">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <div class="pill" id="weekLabel"></div>
+          <div class="pill" id="weekSum"></div>
+        </div>
+        <ul id="weekList"></ul>
+      </div>
+
+      <!-- หน้า: สรุป -->
+      <div id="viewStats" style="display:none;margin-top:10px">
+        <div class="grid2">
+          <div class="pill" id="statPlanned">⏳ วางแผน: 0 นาที</div>
+          <div class="pill" id="statDone">✅ ทำแล้ว: 0 นาที</div>
+          <div class="pill" id="statLeft">🧠 เหลือ: 0 นาที</div>
+          <div class="pill" id="statWeek">📅 สัปดาห์นี้: 0/0 นาที</div>
+        </div>
+
+        <div class="card" style="margin-top:12px;background:rgba(255,255,255,.7)">
+          <div style="font-weight:900;margin-bottom:8px">🔥 Top วิชาที่วางแผนเยอะสุด</div>
+          <div class="tiny" id="topList">ยังไม่มีข้อมูล</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      ถ้าอัปเดตโค้ดแล้วมือถือยังไม่เปลี่ยน: เปลี่ยนเวอร์ชัน CACHE ใน sw.js (v1 → v2) แล้วรีเฟรชใหม่
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // Studied — โค้ดแบบอ่านง่าย
+    // =========================
+
+    // เราเก็บข้อมูลไว้ในเครื่อง (localStorage) เลย ไม่ต้องมีเซิร์ฟเวอร์
+    const STORAGE_KEY = "studied_items_v3";
+
+    function loadItems(){
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveItems(items){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    // สร้าง id แบบไม่ซ้ำ (พอสำหรับแอปเล็ก ๆ)
+    function uid(){
+      return Math.random().toString(16).slice(2) + Date.now().toString(16);
+    }
+
+    function todayISO(){
+      return new Date().toISOString().slice(0,10);
+    }
+
+    // หาวันจันทร์ของสัปดาห์นั้น
+    function weekStart(d){
+      const x = new Date(d);
+      const day = (x.getDay() + 6) % 7; // Monday=0
+      x.setDate(x.getDate() - day);
+      x.setHours(0,0,0,0);
+      return x;
+    }
+    function toISO(d){ return d.toISOString().slice(0,10); }
+
+    function weekRange(){
+      const s = weekStart(new Date());
+      const e = new Date(s); e.setDate(e.getDate() + 6);
+      return { s, e, label: `${toISO(s)} ถึง ${toISO(e)}` };
+    }
+
+    // -------------------------
+    // State
+    // -------------------------
+    let items = loadItems();
+
+    // -------------------------
+    // DOM: Inputs
+    // -------------------------
+    const inTitle = document.getElementById("inTitle");
+    const inDate  = document.getElementById("inDate");
+    const inTime  = document.getElementById("inTime");
+    const inMin   = document.getElementById("inMin");
+    const inNote  = document.getElementById("inNote");
+
+    const inSearch = document.getElementById("inSearch");
+    const inFilter = document.getElementById("inFilter");
+
+    inDate.value = todayISO();
+
+    // -------------------------
+    // DOM: Views + Lists
+    // -------------------------
+    const viewAll = document.getElementById("viewAll");
+    const viewWeek = document.getElementById("viewWeek");
+    const viewStats = document.getElementById("viewStats");
+
+    const list = document.getElementById("list");
+    const weekList = document.getElementById("weekList");
+
+    // -------------------------
+    // DOM: Labels
+    // -------------------------
+    const countPill = document.getElementById("countPill");
+    const hintEmpty = document.getElementById("hintEmpty");
+    const weekLabel = document.getElementById("weekLabel");
+    const weekSum = document.getElementById("weekSum");
+
+    const statPlanned = document.getElementById("statPlanned");
+    const statDone = document.getElementById("statDone");
+    const statLeft = document.getElementById("statLeft");
+    const statWeek = document.getElementById("statWeek");
+    const topList = document.getElementById("topList");
+
+    // -------------------------
+    // Tabs
+    // -------------------------
+    const tabAll = document.getElementById("tabAll");
+    const tabWeek = document.getElementById("tabWeek");
+    const tabStats = document.getElementById("tabStats");
+
+    function setTab(which){
+      tabAll.classList.toggle("active", which==="all");
+      tabWeek.classList.toggle("active", which==="week");
+      tabStats.classList.toggle("active", which==="stats");
+
+      viewAll.style.display = which==="all" ? "" : "none";
+      viewWeek.style.display = which==="week" ? "" : "none";
+      viewStats.style.display = which==="stats" ? "" : "none";
+
+      render();
+    }
+    tabAll.onclick = ()=>setTab("all");
+    tabWeek.onclick = ()=>setTab("week");
+    tabStats.onclick = ()=>setTab("stats");
+
+    // -------------------------
+    // Filter helper
+    // -------------------------
+    function passes(item){
+      const q = (inSearch.value || "").trim().toLowerCase();
+      const f = inFilter.value;
+
+      if (f === "todo" && item.done) return false;
+      if (f === "done" && !item.done) return false;
+
+      if (q){
+        const blob = `${item.title} ${item.note||""} ${item.date} ${item.time||""}`.toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    }
+
+    // -------------------------
+    // Actions
+    // -------------------------
+    function addItem(){
+      const title = inTitle.value.trim();
+      const date = inDate.value;
+      const time = inTime.value || "";
+      const minutes = parseInt(inMin.value, 10);
+      const note = inNote.value.trim();
+
+      if (!title) return alert("ใส่ชื่อหัวข้อก่อนน้า 🙂");
+      if (!date) return alert("เลือกวันที่ก่อนนะ");
+      if (!minutes || minutes <= 0) return alert("นาทีต้องมากกว่า 0");
+
+      items.push({
+        id: uid(),
+        title, date, time,
+        minutes,
+        note,
+        done: false
+      });
+
+      saveItems(items);
+
+      // เคลียร์ช่องให้พร้อมเพิ่มอันต่อไป
+      inTitle.value = "";
+      inNote.value = "";
+      inMin.value = "30";
+      inTime.value = "";
+
+      render();
+    }
+
+    function toggleDone(id){
+      const it = items.find(x=>x.id===id);
+      if (!it) return;
+      it.done = !it.done;
+      saveItems(items);
+      render();
+    }
+
+    function delItem(id){
+      if (!confirm("ลบรายการนี้จริง ๆ ใช่ไหม? 🗑️")) return;
+      items = items.filter(x=>x.id !== id);
+      saveItems(items);
+      render();
+    }
+
+    function clearDone(){
+      const before = items.length;
+      items = items.filter(x=>!x.done);
+      const removed = before - items.length;
+      saveItems(items);
+      render();
+      if (removed > 0) alert(`เคลียร์แล้ว ${removed} รายการ ✅`);
+    }
+
+    function sortItems(){
+      items.sort((a,b)=>{
+        const ad = a.date || "9999-12-31";
+        const bd = b.date || "9999-12-31";
+        const at = a.time ? a.time : "99:99";
+        const bt = b.time ? b.time : "99:99";
+
+        const k1 = ad.localeCompare(bd);
+        if (k1 !== 0) return k1;
+
+        const k2 = at.localeCompare(bt);
+        if (k2 !== 0) return k2;
+
+        return (a.title||"").localeCompare(b.title||"");
+      });
+
+      saveItems(items);
+      render();
+    }
+
+    // -------------------------
+    // Render: All
+    // -------------------------
+    function renderAll(){
+      list.innerHTML = "";
+
+      const filtered = items.filter(passes);
+      countPill.textContent = `${filtered.length} รายการ`;
+
+      if (items.length === 0){
+        hintEmpty.textContent = "ยังไม่มีอะไรในลิสต์เลย ลองเพิ่มด้านบนได้เลย ✍️";
+      } else if (filtered.length === 0){
+        hintEmpty.textContent = "ค้นหา/กรองแล้วไม่เจอ ลองเปลี่ยนคำดูนะ";
+      } else {
+        hintEmpty.textContent = "";
+      }
+
+      for (const it of filtered){
+        const li = document.createElement("li");
+        li.className = it.done ? "done" : "";
+
+        const left = document.createElement("div");
+        left.className = "left";
+
+        const check = document.createElement("div");
+        check.className = "check";
+        check.textContent = it.done ? "✓" : "";
+        left.appendChild(check);
+
+        const main = document.createElement("div");
+
+        const title = document.createElement("div");
+        title.className = "title";
+        title.textContent = it.title;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const t = it.time ? it.time : "--:--";
+        const note = it.note ? ` • ${it.note}` : "";
+        meta.textContent = `${it.date} ${t} • ${it.minutes} นาที${note}`;
+
+        main.appendChild(title);
+        main.appendChild(meta);
+        left.appendChild(main);
+
+        const right = document.createElement("div");
+        right.className = "right";
+
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.textContent = it.done ? "เสร็จแล้ว ✅" : "ยังไม่เสร็จ 📌";
+
+        const btnDel = document.createElement("button");
+        btnDel.className = "danger";
+        btnDel.textContent = "ลบ";
+        btnDel.onclick = (e)=>{ e.stopPropagation(); delItem(it.id); };
+
+        right.appendChild(badge);
+        right.appendChild(btnDel);
+
+        li.appendChild(left);
+        li.appendChild(right);
+
+        // แตะทั้งการ์ด = ติ๊กเสร็จ/ยกเลิก
+        li.onclick = ()=>toggleDone(it.id);
+
+        list.appendChild(li);
+      }
+    }
+
+    // -------------------------
+    // Render: Week
+    // -------------------------
+    function renderWeek(){
+      const {s, e, label} = weekRange();
+      weekLabel.textContent = `สัปดาห์นี้: ${label}`;
+
+      const sISO = toISO(s), eISO = toISO(e);
+      const weekItems = items
+        .filter(it => it.date >= sISO && it.date <= eISO)
+        .sort((a,b)=>{
+          const k1 = (a.date||"").localeCompare(b.date||"");
+          if (k1!==0) return k1;
+          const at = a.time ? a.time : "99:99";
+          const bt = b.time ? b.time : "99:99";
+          return at.localeCompare(bt);
+        });
+
+      const planned = weekItems.reduce((sum,it)=> sum + (it.minutes||0), 0);
+      const done = weekItems.filter(it=>it.done).reduce((sum,it)=> sum + (it.minutes||0), 0);
+      weekSum.textContent = `วางแผน ${planned} นาที • ทำแล้ว ${done} นาที`;
+
+      weekList.innerHTML = "";
+
+      if (weekItems.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "tiny";
+        empty.style.marginTop = "10px";
+        empty.textContent = "สัปดาห์นี้ยังไม่มีแผนเลย (เลือกวันที่ในสัปดาห์นี้ตอนเพิ่มรายการได้นะ)";
+        weekList.appendChild(empty);
+        return;
+      }
+
+      for (const it of weekItems){
+        const li = document.createElement("li");
+        li.className = it.done ? "done" : "";
+
+        const left = document.createElement("div");
+        left.className = "left";
+
+        const check = document.createElement("div");
+        check.className = "check";
+        check.textContent = it.done ? "✓" : "";
+        left.appendChild(check);
+
+        const main = document.createElement("div");
+
+        const title = document.createElement("div");
+        title.className = "title";
+        title.textContent = it.title;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const t = it.time ? it.time : "--:--";
+        meta.textContent = `${it.date} ${t} • ${it.minutes} นาที`;
+
+        main.appendChild(title);
+        main.appendChild(meta);
+        left.appendChild(main);
+
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.textContent = it.done ? "เสร็จแล้ว ✅" : "ยังไม่เสร็จ 📌";
+
+        li.appendChild(left);
+        li.appendChild(badge);
+
+        li.onclick = ()=>toggleDone(it.id);
+        weekList.appendChild(li);
+      }
+    }
+
+    // -------------------------
+    // Render: Stats
+    // -------------------------
+    function renderStats(){
+      const planned = items.reduce((s,it)=> s + (it.minutes||0), 0);
+      const done = items.filter(it=>it.done).reduce((s,it)=> s + (it.minutes||0), 0);
+
+      statPlanned.textContent = `⏳ วางแผน: ${planned} นาที`;
+      statDone.textContent = `✅ ทำแล้ว: ${done} นาที`;
+      statLeft.textContent = `🧠 เหลือ: ${planned - done} นาที`;
+
+      const {s, e} = weekRange();
+      const sISO = toISO(s), eISO = toISO(e);
+      const plannedW = items.filter(it=>it.date>=sISO && it.date<=eISO).reduce((sum,it)=> sum + (it.minutes||0), 0);
+      const doneW = items.filter(it=>it.date>=sISO && it.date<=eISO && it.done).reduce((sum,it)=> sum + (it.minutes||0), 0);
+      statWeek.textContent = `📅 สัปดาห์นี้: ${doneW}/${plannedW} นาที`;
+
+      // Top วิชาที่ "วางแผน" มากสุด
+      const map = {};
+      for (const it of items){
+        const k = (it.title||"").trim();
+        if (!k) continue;
+        map[k] = (map[k] || 0) + (it.minutes||0);
+      }
+      const top = Object.entries(map).sort((a,b)=> b[1]-a[1]).slice(0, 5);
+
+      if (top.length === 0){
+        topList.textContent = "ยังไม่มีข้อมูลเลย ลองเพิ่มแผนก่อนน้า 🙂";
+      } else {
+        topList.innerHTML = top.map(([name, mins], i)=> `${i+1}) ${name} — <b>${mins}</b> นาที`).join("<br>");
+      }
+    }
+
+    function render(){
+      renderAll();
+      renderWeek();
+      renderStats();
+    }
+
+    // -------------------------
+    // Wire up events
+    // -------------------------
+    document.getElementById("btnAdd").onclick = addItem;
+    document.getElementById("btnClearDone").onclick = clearDone;
+    document.getElementById("btnSort").onclick = sortItems;
+
+    inSearch.oninput = render;
+    inFilter.onchange = render;
+
+    // ออฟไลน์ (Service Worker)
+    if ("serviceWorker" in navigator){
+      navigator.serviceWorker.register("sw.js").catch(()=>{});
+    }
+
+    // เริ่มต้น
+    render();
+  </script>
+</body>
+</html>
